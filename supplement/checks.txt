@@ -1,0 +1,3 @@
+Three independent contour integrals with one exact Gram node
+Largest absolute discrepancy 2.94423e-26
+Omitting the central residue gives discrepancy 3.22893

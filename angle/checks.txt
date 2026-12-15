@@ -1,0 +1,14 @@
+72 Poisson identities with independent quadrature and finite truncation
+maximum observed absolute discrepancy 8.31869e-24
+wrong phase control, largest discrepancy 0.384088
+54 true generalized Gram samples. 24 positive and 30 negative
+largest residual imaginary part 2.1555e-31
+largest model error times t^(1/4) 1.48047
+largest normalized grid displacement 0.17188
+120 interpolation and cancellation estimates on frequency grids
+maximum normalized discrepancy 9.3805
+control at frequency edge and half-grid shift 1.0
+3600 localized window tail comparisons at four log heights
+19682 signed grids, skipped nodes and sign-polynomial bounds
+18660 controls with grid-aligned roots fail strict positivity as expected
+largest sine-product Fourier reconstruction error 1.665e-16

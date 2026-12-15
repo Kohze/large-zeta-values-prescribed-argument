@@ -1,0 +1,110 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+4d06990da3d18fa403a64ccd20c0a86b6283d31973c0b5d91fca5e212f77ccec AngleBase.lean
+5bc8a03c4d0b005a5f07dbbe2500248c32fefa853c024cde31329d0c5c27746e AngleGain.lean
+2ad0dd6912d95e2503add8ab52dff1eb7fd69518fa889c20d21a59d2189ee705 AngleGram.lean
+3e1da8da8b7ef460fea554264d4d879b56422d4ee553a90d23651a5942e3d1dc AngleLocal.lean
+85ab806da14d3ae6eb169dad6e66d64150c1f79403cf01e3c0f3f270f1655705 AngleMass.lean
+90479f47c773f8d4373a26b7c00b51c03f36415b8ecac68002276aa41e03d200 AngleParameters.lean
+fd00250f5aba6dee64528769009eb452e3674a840e9b80c3a9a48c2747e71dcc AnglePoly.lean
+edaf4b3424c23fc30748ae457e8d9d5873e60852259980f341e3f22626ef48f2 AngleProof.lean
+6930be1330727426cf099787d67e4a2833725173380be98ecba157bb8a3b2843 AngleSampling.lean
+f9b4f63684b0b190531819860596eec4451034bcacc4e42745afa8ff6070cb56 AngleSpectrum.lean
+242d7aca33d480cbb0721b5f4ee89a628dc232e7d72241c333f07237e221e265 AngleTransfer.lean
+95c653c3f48ea91d7c960c483d9e567f8b9783db82516e4da10e5a657561285f AngleUnsigned.lean
+PASS AngleBase
+PASS AngleSpectrum
+PASS AngleMass
+PASS AngleSampling
+PASS AnglePoly
+PASS AngleGram
+PASS AngleUnsigned
+PASS AngleTransfer
+PASS AngleParameters
+PASS AngleLocal
+PASS AngleGain
+PASS AngleProof
+'Ray.wave_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.wave_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.wave_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sign_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sign_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.wave_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.grid_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.choose_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sin_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sinc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sinc_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.one_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.ratio_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.optimal_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.optimal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.gram_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.signed_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.model_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.loss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.tail_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.local_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.local_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.F_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.F_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.F_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.D_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sinc_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.weight_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.weight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.tail_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.term_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.band_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.band_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.radius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.radius_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.weight_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.step_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.inverse_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.count_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.polynomial_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.Range.phase_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.wave_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.coeff_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.poly_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.zero_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.freq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.spectral_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ray.lattice_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom reports for 70 theorems and lemmas
+replaying AngleUnsigned
+replaying AngleTransfer
+replaying AngleSpectrum
+replaying AngleSampling
+replaying AngleProof
+replaying AnglePoly
+replaying AngleParameters
+replaying AngleMass
+replaying AngleLocal
+replaying AngleGram
+replaying AngleGain
+replaying AngleBase
+PASS leanchecker for 12 project modules

@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A residue proof of the ray comparison},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Riemann zeta function, Gram points, contour integration}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{\vspace{-34pt}A residue proof of the ray comparison\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+
+\begin{center}\small Supplement to \emph{Large zeta values with prescribed argument}\end{center}
+
+We give a second proof of the local theorem and the estimates needed for localization and alternation in Sections~4--5 of the manuscript. This proof works directly at the exact generalized Gram points. It uses the functional equation, Stirling's formula and elementary summation. It requires neither an approximate functional equation nor a sampling theorem.
+
+\textbf{Keywords}\quad Riemann zeta function, Gram points, contour integration.
+
+\section{Signed and absolute mass}
+
+Let $L=\log t$ be large, $1\le B\le L/10$, $H=\pi^{-1}\log(L/B)$, and fix $\theta\in\R$. Write $V$ for the Riemann--Siegel phase, $Z(v)=e^{iV(v)}\zeta(1/2+iv)$ and $M=|Z(t)|$. Let
+\[
+  W(x)=e^{2B(1-\cosh(\pi x))-x^2}S(x),
+\]
+where $S(x)$ is either $\operatorname{sinc}^2(Bx)$ or
+$\operatorname{sinc}^2(Bx/2)\operatorname{sinc}^{2m}(Bx/(2m))$ for any positive integer $m$. Both are Fourier transforms of probability measures on $[-2B,2B]$. In particular $W(0)=1$ and $0\le W(x)\le\min(1,4/(Bx)^2)$ for real nonzero $x$.
+
+Choose $u_-<0<u_+$ inside $[-H,H]$, each within $O(1/L)$ of its respective endpoint, such that $V(t+u_\pm)+\theta\in\pi(\Z+1/2)$. This is possible by Stirling's formula. Let $v_j=t+x_j$ be the points between these endpoints in height for which $V(v_j)+\theta=j\pi$, and set $a_j=e^{-i\theta}\zeta(1/2+i v_j)=(-1)^jZ(v_j)\in\R$.
+
+\begin{lemma}
+For $D(x)=\pm\prod_{\nu=1}^s\sin(x-b_\nu)$ with real $b_\nu$, $0\le s\le B$, one has
+\begin{align}
+  \left|\sum_j\frac{W(x_j)D(x_j)a_j}{V'(v_j)}\right|
+                   &\ll e^{4B+s/2},\label{eq:signed}\\
+  M &\ll L\sum_j\frac{W(x_j)|a_j|}{V'(v_j)}+ e^{4B}.\label{eq:absolute}
+\end{align}
+The constants are absolute and the product may be empty.
+\end{lemma}
+
+\begin{proof}
+On the rectangle $u_-\le\Re x\le u_+$, $|\Im x|\le1/2$ use the analytic continuation of $V$ given by
+\[
+ V(z)=\frac{\log\Gamma(1/4+iz/2)-\log\Gamma(1/4-iz/2)}{2i}
+                   -\frac z2\log\pi,\qquad z=t+x,
+\]
+with conjugate branches on the real axis. Uniformly $V'(t+x)=\tfrac12\log(t/(2\pi))+O((1+H)/t)$. In particular $\Im V(t+x)$ has the sign of $\Im x$. The meromorphic function
+\[
+      F(x)=\frac{e^{iV(t+x)}\zeta(1/2+i(t+x))}
+                        {\sin(V(t+x)+\theta)}
+\]
+has possible poles only at $x_j$, with residues $a_j/V'(v_j)$, including zero residues at removable singularities. It obeys Schwarz reflection since $Z$ is real on the real axis.
+
+We claim that the contour integral of $WDF$ around the rectangle is $O(e^{4B+s/2})$. The same bound holds with an extra factor $1/x$. It is enough to estimate the lower half, since all the factors obey reflection. On either vertical side with $x=u_\pm-ib$, $0\le b\le1/2$, the ratio of the exponential to the sine in $F$ is bounded. Indeed, the real part of the phase differs from its value at $u_\pm$ by $O((1+H)/t)$ by the derivative estimate. Elementary summation up to $\lceil 2t\rceil$ gives $|\zeta(1/2+b+i(t+u_\pm))|\ll L t^{1/2-b}$. Also
+\[
+  2B\cosh(\pi u_\pm)\ge(1-O(1/L))L,\qquad
+                  \cos(\pi b)\ge2(1/2-b).
+\]
+Since $|S|\le e^B$, $|D|\le e^{s/2}$ and $|x|$ is bounded below, either integrand is
+$\ll L e^{3B+s/2}\exp(-L(1/2-b)/2)$. Integration gives the desired bound.
+
+On the horizontal side $x=u-i/2$ one has
+\[
+   F(x)=2i e^{-i\theta}\zeta(1+i(t+u))\{1+O(t^{-1/2})\}
+\]
+by expanding the sine. With $X=\lceil t^2\rceil$, Euler summation gives $\zeta(1+i(t+u))=\sum_{n\le X}n^{-1-i(t+u)}+O(1)$ uniformly there. The error from the two replacements costs $O(e^{3B+s/2})$ after integration. For $q=0,1$ put
+$G(u)=W(u-i/2)D(u-i/2)(u-i/2)^{-q}$.
+We may integrate the polynomial against $G$ on the whole real axis, at cost
+\[
+   \ll L e^{3B+s/2} e^{-(H-O(1/L))^2}\ll e^{4B+s/2},
+\]
+because $L=B e^{\pi H}$ and $e^{\pi H-H^2}$ is bounded. Now
+\[
+          \|G\|_1+\|G''\|_1\ll (1+B+s)^2 e^{3B+s/2}.
+\]
+Indeed the derivatives of $S$ of orders $j\le2$ have bounds $(2B)^j e^B$ on this line. Those of $D$ have bounds $(1+s)^j e^{s/2}$ by the exponential expansion. Differentiating the exponential in $W$ costs at most an additional factor $O((1+B)^2(1+|u|)^2e^{2\pi|u|})$, absorbed after integration against the Gaussian, with total polynomial degree at most two. Two integrations by parts therefore bound the polynomial integral by
+\[
+         \ll e^{4B+s/2}\sum_{n\ge1}\frac{1}{n(1+\log n)^2}.
+\]
+This proves the contour estimates.
+
+Residues give \eqref{eq:signed}. Apply the other estimate with $D=1$ and factor $1/x$. If zero is not a node, multiply the residue identity by $\sin(V(t)+\theta)$. The central term is $Z(t)$ and each other term has the additional factor $\sin(V(t)+\theta)/x_j$, of modulus at most $\sup V'\ll L$ by the mean value theorem. This gives \eqref{eq:absolute}. If zero is a node, its own mass already gives \eqref{eq:absolute}.
+\end{proof}
+
+\section{Consequences}
+
+The spacing of the nodes is at least $\pi/L$ and $V'\asymp L$. By splitting at $|x|=1/B$ and summing over dyadic annuli beyond, we get
+\[
+           \sum_j W(x_j)/V'(v_j)\ll 1/B.
+\]
+Use $|a_j|=2(a_j)_+-a_j$ and \eqref{eq:signed} with $D=1$ in \eqref{eq:absolute}. This proves Theorem~1 of the manuscript, with $M_\theta$ denoting the largest positive radius on the ray, or zero in its absence:
+\[
+       M\ll (L/B)M_\theta([t-H,t+H])+L e^{4B}.
+\]
+
+Suppose now that $M\ge L^{10}$ and $|Z(t+x)|\le2M$ for real $|x|\le R=\log L$. Set $B=\tfrac18\log(M/L)$, which is in the allowed range by elementary summation. Use the second choice of $S$. Since $H<R$, the contribution from $|x_j|\ge8m/B$ to the sum in \eqref{eq:absolute} is $O(M4^{-2m})$ by the Gaussian and the spacing. With $m=\lceil R\rceil$ the same positive-part argument, retaining the signed sum on all nodes, gives
+\[
+      \inf_\theta M_\theta([t-8m/B,t+8m/B])\gg MB/L .
+\]
+
+For alternation let $1\le K\le B/(100R)$ be an integer and $m=\lceil4KR\rceil$. Use the actual nodes with $|x_j|<8m/B$ and $|a_j|\ge M e^{-10KR}$. The omitted nodes contribute
+\[
+     O(M(4^{-2m}+e^{-10KR}))=o(M e^{-2KR}/L)
+\]
+to the absolute mass. By \eqref{eq:absolute} the selected mass is $\gg M/L$. If the selected signs change $s<2K-1$ times, place a sine root at the midpoint between the consecutive selected nodes of each change. These offsets lie in an interval of length at most $4/5$. The roots are at distance at least $\pi/(2L)$ from every selected node. Choose the overall sign so that $D(x_j)a_j>0$ on all selected nodes. There $|D(x_j)|\ge L^{-s}\ge e^{-2KR}$. The resulting signed sum has magnitude $\gg M e^{-2KR}/L$, contradicting \eqref{eq:signed} because $M=L e^{8B}$ and $KR\le B/100$. This gives the local assertion used for Theorem~5. The global peak selection is unchanged.
+
+\paragraph{Scope and sources.}
+This supplemental argument is independent of the sampling lemma and lies outside the Lean development. The functional equation and the gamma asymptotics used here are standard. See E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition, revised by D.~R.~Heath-Brown (1986), Chapter~II, and the \href{https://dlmf.nist.gov/5.11}{NIST Digital Library of Mathematical Functions, \S5.11}.
+
+\paragraph{AI acknowledgement.}
+OpenAI models assisted with the alternative proof, checking and drafting.
+\end{document}

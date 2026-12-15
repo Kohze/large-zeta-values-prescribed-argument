@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large zeta values with prescribed argument},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Riemann zeta function, Gram points, prescribed argument, interpolation}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{\vspace{-34pt}Large zeta values with prescribed argument\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\newcommand{\zet}[1]{\zeta(\tfrac12+i#1)}
+\newcommand{\wt}{\widetilde}
+\begin{abstract}
+\bfseries\boldmath
+We compare a value of the Riemann zeta function on the critical line with values on every prescribed ray nearby. If its modulus at height $t$ is $M\gg\log t$, with a sufficiently large implied constant, then every ray contains a value of modulus $\gg M/\log t$ within distance $(\log\log t)/\pi$ of $t$. Both estimates improve as $M$ increases. For each fixed $0\le\beta<1$, we use a theorem of de la Bretèche and Tenenbaum to select a peak in $[T^\beta,T]$. In a single interval of length $o(1)$ around this peak, every ray attains the lower bound with coefficient $\sqrt{2(1-\beta)}$ on the scale $\sqrt{\log T\log_3 T/\log_2 T}$ for the logarithm of the modulus. This answers a question of Yang and Zhao about the real part. Within an interval of length $O_\beta(1/\log_2 T)$ we obtain a growing number of large values alternating between opposite rays. The proof uses interpolation of the Hardy function on generalized Gram points.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Riemann zeta function, Gram points, prescribed argument, interpolation.
+
+\section{The local comparison}
+
+For an angle $\theta\in\R$ and compact interval $I$ define
+\[
+  M_\theta(I)=\max\big(\{0\}\cup
+     \{r>0:\zet{v}=r e^{i\theta}\ \text{for some }v\in I\}\big).
+\]
+Thus $M_\theta(I)>0$ requires the argument itself to be $\theta$ modulo $2\pi$.
+
+\begin{theorem}\label{thm:local}
+Let $t$ be sufficiently large, $1\le B\le(\log t)/10$, and put
+\[
+       H=\frac1\pi\log\frac{\log t}{B},\qquad I=[t-H,t+H] .
+\]
+Then, uniformly in $B$ and $\theta$,
+\begin{equation}\label{eq:local}
+             |\zet{t}|\ll \frac{\log t}{B} M_\theta(I)
+                                     +e^{4B}\log t .
+\end{equation}
+\end{theorem}
+
+Taking $B=1$ gives the first comparison in the abstract. More precisely, for $M=|\zet{t}|\ge C\log t$ with a sufficiently large absolute $C$, take $B=\tfrac18\log(M/\log t)$. Then
+\begin{equation}\label{eq:gain}
+         M_\theta(I)\gg M\,\frac{\log(M/\log t)}{\log t},
+        \qquad H=\frac1\pi\log\frac{8\log t}{\log(M/\log t)} .
+\end{equation}
+Indeed $M\ll t^{1/4}$ suffices for the range of $B$ and the error in \eqref{eq:local} is $O(\sqrt{M\log t})$. The radius can be as small as $(1/(2\pi)+o(1))\log\log t$ for a peak on the scale used in Corollary~\ref{cor:direction}.
+
+Kalpokas, Korolev and Steuding \cite[Corollary 3]{KKS} obtained lower bounds on both rays of each line through the origin. Hough \cite[Theorem 2]{Hough} proved a lower bound with prescribed argument at heights $t\asymp T$, on the scale $\sqrt{\log T/\log\log T}$ for the logarithm of the modulus. His method compares signed and unsigned moments over generalized Gram points. We give a pointwise transfer to such points. It applies to a large value produced by any method, at the cost of a logarithmic factor in the modulus. The ensuing improvement in the exponential scale below uses the longer interval $[T^\beta,T]$.
+
+Write $\log_j$ for the $j$-fold iterated natural logarithm. De la Bretèche and Tenenbaum \cite[Theorem 1.4]{BT} proved that for $0\le\beta<1$ and every fixed $a<\sqrt{2(1-\beta)}$ with $a>0$, the maximum of $|\zet{v}|$ on $[T^\beta,T]$ exceeds $\exp(a\mathcal L(T))$ for large $T$, where
+\[
+              \mathcal L(T)=\sqrt{\log T\log_3 T/\log_2 T}.
+\]
+
+\begin{corollary}\label{cor:direction}
+For fixed $0\le\beta<1$,
+\[
+    \liminf_{T\to\infty}
+        \frac{\log\inf_{\theta\in\R} M_\theta([T^\beta,T])}
+                   {\mathcal L(T)}
+                   \ge\sqrt{2(1-\beta)} .
+\]
+In particular this lower bound holds for the maximum of the real part, its negative, the imaginary part and its negative separately.
+\end{corollary}
+\begin{proof}
+Choose $\beta<\beta'<1$ and apply the cited result with $T/2$ and $\beta'$. For every $t$ in the resulting interval, the entire interval in \eqref{eq:local} lies in $[T^\beta,T]$ for large $T$. Since $\log_2 T=o(\mathcal L(T))$ and $\mathcal L(T/2)\sim\mathcal L(T)$, Theorem~\ref{thm:local} gives the lower bound with every $a<\sqrt{2(1-\beta')}$. Let $\beta'\downarrow\beta$.
+\end{proof}
+
+Yang and Zhao \cite[Theorem 1.1 and p.~2]{YZ} obtained $\sqrt{1-\beta}$ for the real part and asked whether one could obtain $\sqrt{2(1-\beta)}$. The corollary gives that coefficient even on the positive real ray. We do not claim that the coefficient is optimal. The proof of the local theorem is independent of the global lower bound.
+
+\section{Weighted interpolation}
+
+Related uses of the kernel $\exp(-a\cosh u)$ in short-interval estimates for zeta appear in Korolev \cite[Lemmas 2.2--2.3]{Korolev}. For band-limited interpolation in the computation of Riemann--Siegel sums see Hiary \cite[\S2 and Appendix]{Hiary}. We need two estimates with the same nonnegative weights. One reconstructs the Hardy function. The other bounds the signed average obtained by projecting onto a fixed line.
+
+Write $\operatorname{sinc} x=\sin(x)/x$ with value one at zero. Put
+\[
+  \Omega=\tfrac12\log(t/(2\pi)),\qquad h=\pi/\Omega,\qquad
+  w(y)=\exp\{B(1-\cosh(\pi y))-y^2\}\operatorname{sinc}^2(By).
+\]
+For any real $\delta$ let $y_j=h(j+\delta)$, $j\in\Z$. The weight is nonnegative, $w(0)=1$, and
+\begin{equation}\label{eq:mass}
+          \sum_j w(y_j)\ll 1+(Bh)^{-1}\ll\Omega/B .
+\end{equation}
+Indeed $w(y)\le\min(1,(B|y|)^{-2})$ on the real axis. Define $E(x)=e^{-x/2}(1+x)^{-2}$ for $x\ge0$.
+
+\begin{lemma}\label{lem:sample}
+Uniformly over the translate $\delta$ and $|\lambda|\le\Omega$,
+\begin{align}
+  \left|\sum_j w(y_j)e^{i\lambda y_j}\right|
+                &\ll \Omega e^{4B} E(|\lambda|),\label{eq:dc}\\
+  \sum_j w(y_j)\operatorname{sinc}(\Omega y_j)e^{i\lambda y_j}
+                &=1+O\big(e^{4B}E(\Omega-|\lambda|)\big).\label{eq:interpolate}
+\end{align}
+\end{lemma}
+\begin{proof}
+With $\widehat w(\xi)=\int_\R w(y)e^{-iy\xi}\,dy$ one has
+\begin{equation}\label{eq:fourier}
+             |\widehat w(\xi)|\ll e^{4B} E(|\xi|).
+\end{equation}
+Shift to the horizontal line of imaginary part $-\operatorname{sgn}(\xi)/2$. Throughout this strip $\Re\cosh(\pi z)\ge0$. The integral representation $\operatorname{sinc}(Bz)=\frac12\int_{-1}^1 e^{iBzu}\,du$ bounds the derivatives of orders $j=0,1,2$ by $B^j e^{B/2}$. The shifted $w$ and its first two derivatives are therefore bounded in absolute value by
+\[
+         O\big((1+B)^2 e^{2B}(1+|y|)^2 e^{2\pi|y|-y^2}\big)
+                       \qquad(y=\Re z).
+\]
+This justifies the shift and two integrations by parts for $|\xi|\ge1$, proving \eqref{eq:fourier}. The Gaussian ensures integrability even on the boundary of the strip.
+
+Poisson summation on the translated lattice gives
+\[
+     h\sum_j w(y_j)e^{i\lambda y_j}
+       =\sum_{l\in\Z}e^{2\pi i l\delta}\widehat w(2l\Omega-\lambda).
+\]
+This identity follows also by expanding the periodization of $w(y)e^{i\lambda y}$ in an absolutely convergent Fourier series. The nearest frequency has distance $|\lambda|$ from zero for $|\lambda|\le\Omega$. Summing \eqref{eq:fourier} gives \eqref{eq:dc}. Average the identity with $\lambda$ replaced by $\lambda+u$ for $-\Omega\le u\le\Omega$ and divide by $h$. This gives the left side of \eqref{eq:interpolate} as
+\[
+     \frac1{2\pi}\sum_{l\in\Z} e^{2\pi i l\delta}
+        \int_{(2l-1)\Omega-\lambda}^{(2l+1)\Omega-\lambda}
+                       \widehat w(\xi)\,d\xi .
+\]
+Without phases the integrals tile the line and give $w(0)=1$. All cells except $l=0$ lie in $|\xi|\ge\Omega-|\lambda|$. Integrating \eqref{eq:fourier} there proves \eqref{eq:interpolate}, including the endpoints.
+\end{proof}
+
+\section{A signed sample and an unsigned bound}
+
+Use the Riemann--Siegel phase
+\[
+    \vartheta(v)=\Im\log\Gamma(1/4+iv/2)-(v/2)\log\pi,\qquad
+    Z(v)=e^{i\vartheta(v)}\zet{v},
+\]
+with a continuous branch. By the functional equation $Z$ is real. Put $X=e^\Omega$ and define the real trigonometric sum
+\[
+    P(y)=2\Re\left(e^{i\vartheta(t)}
+             \sum_{n\le X}n^{-1/2-it}e^{i(\Omega-\log n)y}\right).
+\]
+We have $|P|\ll t^{1/4}$, $|P'|\ll\Omega t^{1/4}$. For $|y|\le H+1$,
+\begin{equation}\label{eq:hardy}
+             Z(t+y)=P(y)+O(t^{-1/4}).
+\end{equation}
+Indeed the classical Riemann--Siegel formula \cite[(4.17.4)]{Tit}, \cite[\S25.10(ii)]{DLMF} has remainder $O(t^{-1/4})$. Replacing $\sqrt{(t+y)/(2\pi)}$ by $X$ affects $O(1)$ terms of this size. Stirling's formula gives
+\[
+      \vartheta(t+y)=\vartheta(t)+\Omega y+O((1+y^2)/t)
+\]
+on this range, so the error from linearizing the phase is $O(t^{-3/4}(1+H^2))$.
+
+Fix the desired argument $\theta$ and choose $k\in\Z$, $|\delta|\le1/2$, so that
+$\vartheta(t)+\theta=\pi(k-\delta)$. With the grid of Lemma~\ref{lem:sample} put
+\[
+                     x_j=(-1)^{k+j}P(y_j).
+\]
+Two identities supply the proof. First, since $\Omega y_j=\pi(j+\delta)$,
+\[
+              x_j=2\Re\left(e^{-i\theta}
+                   \sum_{n\le X}n^{-1/2-it}e^{-iy_j\log n}\right).
+\]
+Applying \eqref{eq:dc} at frequencies $-\log n$ gives
+\begin{equation}\label{eq:first}
+       \left|\sum_j w(y_j)x_j\right|\ll\Omega e^{4B},
+\end{equation}
+using $\sum_{n\ge1}n^{-1/2} E(\log n)=\sum_{n\ge1}1/(n(1+\log n)^2)<\infty$.
+Second, apply \eqref{eq:interpolate} to the frequencies $\Omega-\log n$ of $P$. Their distances from the edge $\Omega$ are precisely $\log n$, so the very same convergent series gives
+\begin{equation}\label{eq:second}
+            \sum_j w(y_j)\operatorname{sinc}(\Omega y_j)P(y_j)
+                       =P(0)+O(e^{4B}).
+\end{equation}
+The signed average in \eqref{eq:first} controls the loss when only positive samples on a prescribed ray are available.
+
+For rigor we restrict both sums to $|y_j|\le H-h$. The errors of restriction are $o(1)$. In fact, for $|y|\ge H-h$ one has
+\[
+          B\cosh(\pi y)\ge \tfrac12e^{-\pi h}\log t
+                                      \ge \tfrac25\log t
+\]
+for large $t$. Hence $w(y)\le t^{-3/10}e^{-y^2}$ there, and the bound on $P$ gives total discarded weight times amplitude $O(\Omega t^{-1/20})$.
+
+For each remaining $j$ the true generalized Gram point $v_j$ with
+$\vartheta(v_j)+\theta=\pi(k+j)$ exists in $I$ and satisfies
+\[
+                 |v_j-t-y_j|\ll (1+H^2)/(t\Omega)<h.
+\]
+Use the preceding phase estimate and $\vartheta'(v)=\tfrac12\log(v/(2\pi))+O(1/v)$ from Stirling's formula. The value
+\[
+         e^{-i\theta}\zet{v_j}=(-1)^{k+j}Z(v_j)=x_j+O(t^{-1/4})
+\]
+is exactly real by the phase equation and the functional equation. The approximation follows from \eqref{eq:hardy} and the derivative bound on $P$. In particular $(x_j)_+\le M_\theta(I)+O(t^{-1/4})$. Since $|P(y_j)|=|x_j|=2(x_j)_+-x_j$, nonnegativity of the weights, \eqref{eq:mass} and \eqref{eq:first} imply
+\[
+        \sum_{|y_j|\le H-h} w(y_j)|P(y_j)|
+               \ll (\Omega/B) M_\theta(I)+\Omega e^{4B}.
+\]
+Finally use $|\operatorname{sinc}|\le1$ in \eqref{eq:second} and \eqref{eq:hardy} at zero. This proves Theorem~\ref{thm:local}.
+\hfill$\square$
+
+\section{All rays in one shrinking interval}
+
+The comparison can be localized further when a peak does not have a much larger neighbor. This yields a simultaneous version of Corollary~\ref{cor:direction}.
+
+\begin{theorem}\label{thm:short}
+For fixed $0\le\beta<1$ there is a family of intervals $I_T\subset[T^\beta,T]$, defined for all sufficiently large $T$, with
+\[
+          |I_T|\ll_\beta\frac{\log_2 T}{\mathcal L(T)}=o(1),
+     \qquad
+          \liminf_{T\to\infty}
+             \frac{\log\inf_{\theta\in\R} M_\theta(I_T)}
+                        {\mathcal L(T)}
+                 \ge\sqrt{2(1-\beta)} .
+\]
+The same interval works for every angle, with possibly different sampling points.
+\end{theorem}
+
+\begin{proof}
+First suppose that $M=|\zet{t}|$ satisfies
+\begin{equation}\label{eq:stable}
+       M\ge(\log t)^{10},\qquad
+       |\zet{v}|\le 2M\quad\text{for }|v-t|\le\log\log t.
+\end{equation}
+Use $B=\tfrac18\log(M/\log t)$ and $m=\lceil\log\log t\rceil$. In the preceding proof replace the factor $\operatorname{sinc}^2(By)$ by
+\[
+      \operatorname{sinc}^2(By/2)
+          \operatorname{sinc}^{2m}\big(By/(2m)\big).
+\]
+The mass estimate \eqref{eq:mass} holds by the first factor. The product is the characteristic function of the sum of two independent uniform variables on $[-B/2,B/2]$ and $2m$ independent uniform variables on $[-B/(2m),B/(2m)]$, all mutually independent. The sum is supported on $[-2B,2B]$. Hence the product's derivatives of orders $j=0,1,2$ on the same complex strip are at most $(2B)^j e^B$, uniformly in $m$. All estimates through \eqref{eq:second}, including the restriction to $|y_j|\le H-h$, still hold.
+
+Among the retained samples with $|y_j|\ge 8m/B$ the last factor is at most $4^{-2m}$. Their contribution to the unsigned weighted sum is $O(M\Omega\,4^{-2m})=o(M)$ by \eqref{eq:stable}, the Gram point comparison and summation of the Gaussian. On the other samples $|v_j-t|\le 8m/B+h\le 10m/B$ for large $t$. More explicitly, writing $J=[t-10m/B,t+10m/B]$, we have
+\[
+  \sum_{|y_j|\le H-h} w(y_j)(x_j)_+
+       \ll \frac{\Omega}{B}\big(M_\theta(J)+t^{-1/4}\big)
+                      + M\Omega\,4^{-2m}
+\]
+with the modified weight. We keep the signed average over \emph{all} retained samples. Thus $|x_j|=2(x_j)_+-x_j$ and \eqref{eq:first}--\eqref{eq:second} give, after absorbing $o(M)$ and $O(e^{4B}\log t)=o(M)$,
+\begin{equation}\label{eq:shortray}
+    \inf_{\theta\in\R} M_\theta([t-10m/B,t+10m/B])
+                           \gg \frac{B}{\log t}M .
+\end{equation}
+
+It remains to select one peak without losing the leading coefficient. Take a maximum of $|\zet{v}|$ on
+\[
+       [T^\beta+(\log T)^3,\,T/2].
+\]
+Its logarithm divided by $\mathcal L(T)$ has liminf at least $\sqrt{2(1-\beta)}$ by the choice of $\beta'$ in Corollary~\ref{cor:direction}. Starting at this point, if the second condition in \eqref{eq:stable} fails, move to a point within $\log\log t$ where the modulus more than doubles. This process stops within $O(\log T)$ steps, since $|\zet{v}|\ll T^{1/4}$ on $[T^\beta,T]$. Indeed that many moves travel only $O(\log T\log_2 T)$, well within the margins, so the bound applies at every step. The final point satisfies both conditions in \eqref{eq:stable}, and $B\gg_\beta\mathcal L(T)$. Its interval in \eqref{eq:shortray} is contained in $[T^\beta,T]$ and has the asserted length. Taking logarithms in \eqref{eq:shortray} proves the theorem.
+\end{proof}
+
+\section{Repeated hits on opposite rays}
+
+A signed sum remains small after multiplication by a product of low-frequency sines. We use this freedom to detect changes of sign between large samples.
+
+\begin{theorem}\label{thm:multiple}
+Fix $0\le\beta<1$. Let $K=K(T)$ take positive integer values with
+$K\log_2 T=o(\mathcal L(T))$. For all sufficiently large $T$ there is an interval
+\[
+  I_T\subset[T^\beta,T],\qquad
+  |I_T|\ll_\beta K\log_2 T/\mathcal L(T)
+\]
+such that for each $\theta\in\R$ there are $v_1<\cdots<v_{2K}$ in $I_T$ with
+\[
+   \zet{v_j}=e^{i\theta}r_j,\quad r_j\in\R \quad(1\le j\le 2K),
+   \qquad r_j r_{j+1}<0\quad(1\le j<2K),
+\]
+and, uniformly in the angle and index,
+\[
+   \log |r_j|\ge\big(\sqrt{2(1-\beta)}-o(1)\big)\mathcal L(T).
+\]
+\end{theorem}
+
+For example, one can take $K=\lfloor\mathcal L(T)/(\log_2 T)^2\rfloor$ and obtain an interval of length $O_\beta(1/\log_2 T)$. Distinctness refers to the heights.
+
+\begin{proof}
+Work first with a height $t$ satisfying \eqref{eq:stable}. Put $L=\log t$, $R=\log L$, $B=\tfrac18\log(M/L)$, and suppose $1\le K\le B/(100R)$. In the weight of Section~4 take $m=\lceil 4KR\rceil$. Use the same retained grid $|y_j|\le H-h$ as before, and denote the exact rotated samples by $a_j=e^{-i\theta}\zet{v_j}\in\R$. Here $v_j$ is indexed by the grid, before taking any subsequence. By \eqref{eq:second}, $|\operatorname{sinc}|\le1$ and the Gram point comparison,
+\begin{equation}\label{eq:abs}
+           \sum_{\rm retained} w(y_j)|a_j|\ge M-o(M).
+\end{equation}
+Indeed, the sum of $w(y_j)\operatorname{sinc}(\Omega y_j)P(y_j)$ over these nodes reconstructs $P(0)$ with error $O(e^{4B})+o(1)$, and replacing $|P(y_j)|$ by $|a_j|$ costs $O(Lt^{-1/4})$.
+
+Call a retained index good if
+\[
+           |y_j|<8m/B\qquad\text{and}\qquad |a_j|\ge M e^{-10KR}.
+\]
+The remaining indices have total weighted absolute mass
+\begin{equation}\label{eq:bad}
+        \ll ML(4^{-2m}+e^{-10KR})=o(M e^{-2KR}).
+\end{equation}
+This follows from the tail argument in Section~4 and \eqref{eq:mass}. Thus there is at least one good index.
+
+Suppose the signs on the ordered list of good indices change only $s<2K-1$ times. For each change mark the midpoint of the first grid gap after the last good point of the old sign. Write the marked midpoints as $b_1,\ldots,b_s$. Choose the overall sign of
+\[
+              D(y)=\pm\prod_{\nu=1}^s\sin(y-b_\nu)
+\]
+so that $D(y_j)a_j>0$ at the first good point. This holds at every good point, since all the good points and marks lie in $[-8m/B,8m/B]$, of length at most $4/5$ for large $t$. The distance from a grid point to each mark is at least $h/2$. Consequently, on good points,
+\[
+    |D(y_j)|\ge (h/\pi)^s\ge e^{-2KR}.
+\]
+The empty product is allowed. Since $|D|\le1$ on the real axis, \eqref{eq:abs} and \eqref{eq:bad} give
+\begin{equation}\label{eq:large}
+     \sum_{\rm retained} w(y_j)D(y_j)a_j\ge (1-o(1))M e^{-2KR}.
+\end{equation}
+
+On the other hand $D$ is a trigonometric polynomial with frequencies of modulus at most $s$ and sum of absolute coefficients at most one. For $0\le j\le 2$, its $j$th derivative on the strip of Section~2 is bounded by $(1+s)^j e^{s/2}$. The contour shift and two integrations by parts giving \eqref{eq:fourier}, applied to $wD$, therefore give
+\[
+         |\widehat{wD}(\xi)|\ll e^{4B+s/2} E(|\xi|).
+\]
+Indeed the total polynomial cost is $O((1+B+s)^2)$ multiplying $e^{2B+s/2}$, and $s\le B$. Repeating \eqref{eq:dc} and \eqref{eq:first} with this weight, restricting the sum and passing to the exact samples, bounds the absolute value of the left side of \eqref{eq:large} by
+\[
+            O(L e^{4B+s/2})+o(1)=o(M e^{-2KR}),
+\]
+since $M=L e^{8B}$ and $KR\le B/100$. This contradiction supplies at least $2K$ alternating samples, at ordered heights within $10m/B$ of $t$. Their ordering follows from strict increase of the phase.
+
+Finally select the same peak as in Section~4. We have $B\gg_\beta\mathcal L(T)$, $R\le\log_2 T$ and $KR=o(\mathcal L(T))$. The local argument applies, its interval fits inside the margins, and the loss $10KR$ in the logarithm is negligible. The selection of the interval is independent of the angle.
+\end{proof}
+
+\paragraph{Scope.}
+The estimate transfers an existing value. It makes no assertion of a large value in every short interval. The sample height may depend on the prescribed ray.
+
+\paragraph{Formal verification.}
+The accompanying Lean 4 \cite{Lean} development uses Mathlib \cite{Mathlib}. The results \texttt{Ray.local\_comparison}, \texttt{Ray.local\_ray} and \texttt{Ray.gain} give quantitative forms of \eqref{eq:local} and \eqref{eq:gain} conditional on the analytic inputs in \texttt{Ray.Estimates}. These include Hardy reality, phase regularity and approximation, the Riemann--Siegel approximation and the two sampling estimates. The formal proof covers the deduction from these inputs, including the passage to an exact positive radius. The analytic inputs, global lower bound and Sections~4--5 remain outside the formalization.
+
+\paragraph{AI acknowledgement.}
+OpenAI models assisted with exploration, proof development, adversarial checking, formalization and drafting.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BT} R. de la Bretèche and G. Tenenbaum,
+\href{https://arxiv.org/abs/1804.01629v8}{Sommes de Gál et applications},
+\emph{Proc. Lond. Math. Soc.} \textbf{119} (2019), 104--134. Theorem numbering follows arXiv:1804.01629v8.
+\bibitem{Lean} L. de Moura and S. Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{CADE 28}, LNCS \textbf{12699} (2021), 625--635.
+\bibitem{Hiary} G. A. Hiary, \href{https://arxiv.org/abs/1002.2443v3}{An amortized-complexity method to compute the Riemann zeta function}, arXiv:1002.2443v3 (2018).
+\bibitem{Hough} B. Hough, \href{https://arxiv.org/abs/1304.1241v4}{The angle of large values of $L$-functions}, \emph{J. Number Theory} \textbf{167} (2016), 353--393.
+\bibitem{KKS} J. Kalpokas, M. A. Korolev and J. Steuding, \href{https://arxiv.org/abs/1109.2224v3}{Negative values of the Riemann zeta function on the critical line}, arXiv:1109.2224v3 (2012).
+\bibitem{Korolev} M. A. Korolev, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83740}{On large values of the Riemann zeta-function on short segments of the critical line}, \emph{Acta Arith.} \textbf{166} (2014), no.~4.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{CPP} (2020), 367--381.
+\bibitem{DLMF} F. W. J. Olver et al., eds., \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/25.10.ii}{\S25.10(ii), Riemann--Siegel formula}.
+\bibitem{Tit} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{YZ} Q. Yang and S. Zhao, \href{https://arxiv.org/abs/2607.03654v1}{Extreme values of the real part of the Riemann zeta function}, arXiv:2607.03654v1 (2026).
+\end{thebibliography}
+\end{document}
